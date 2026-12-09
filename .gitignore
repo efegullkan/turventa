@@ -1,0 +1,53 @@
+# ── Dependencies ─────────────────────────────────────
+node_modules/
+
+# ── Build output ─────────────────────────────────────
+.next/
+out/
+dist/
+build/
+*.tsbuildinfo
+coverage/
+.turbo/
+.vercel/
+
+# ── Secrets & environment (never commit) ─────────────
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+id_rsa*
+credentials*.json
+service-account*.json
+
+# ── Databases & dumps ────────────────────────────────
+*.pgdata/
+*.sql
+*.sql.gz
+*.dump
+*.sqlite
+*.sqlite3
+*.db
+
+# ── User uploads (runtime data, not source) ──────────
+apps/api/public/uploads/*
+!apps/api/public/uploads/.gitkeep
+
+# ── Logs ─────────────────────────────────────────────
+logs/
+*.log
+npm-debug.log*
+
+# ── OS / editor ──────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+.claude/

@@ -1,0 +1,48 @@
+import { Router } from "express";
+import healthRoutes from "./health.routes";
+import authRoutes from "./auth.routes";
+import agenciesRoutes from "./agencies.routes";
+import toursRoutes from "./tours.routes";
+import bookingsRoutes from "./bookings.routes";
+import customersRoutes from "./customers.routes";
+import uploadsRoutes from "./uploads.routes";
+import publicRoutes from "./public.routes";
+import onboardingRoutes from "./onboarding.routes";
+import adminRoutes from "./admin.routes";
+import websiteRoutes from "./website.routes";
+import blogRoutes from "./blog.routes";
+import notificationsRoutes from "./notifications.routes";
+import customerTasksRoutes from "./customer-tasks.routes";
+import reportsRoutes from "./reports.routes";
+import campaignsRoutes from "./campaigns.routes";
+import tourCategoriesRoutes from "./tour-categories.routes";
+import teamRoutes from "./team.routes";
+import billingRoutes from "./billing.routes";
+import domainsRoutes from "./domains.routes";
+import reviewsRoutes from "./reviews.routes";
+
+const router = Router();
+
+router.use("/health", healthRoutes);
+router.use("/auth", authRoutes);
+router.use("/agencies", agenciesRoutes);
+router.use("/tours", toursRoutes);
+router.use("/bookings", bookingsRoutes);
+router.use("/customers", customersRoutes);
+router.use("/uploads", uploadsRoutes);
+router.use("/public", publicRoutes);
+router.use("/onboarding", onboardingRoutes);
+router.use("/admin", adminRoutes);
+router.use("/website", websiteRoutes);
+router.use("/blog", blogRoutes);
+router.use("/notifications", notificationsRoutes);
+router.use("/customer-tasks", customerTasksRoutes);
+router.use("/reports", reportsRoutes);
+router.use("/campaigns", campaignsRoutes);
+router.use("/tour-categories", tourCategoriesRoutes);
+router.use("/team", teamRoutes);
+router.use("/billing", billingRoutes);
+router.use("/domains", domainsRoutes);
+router.use("/reviews", reviewsRoutes);
+
+export default router;

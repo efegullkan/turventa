@@ -1,0 +1,512 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #f8fafc;
+  --foreground: #101828;
+}
+
+* {
+  border-color: #e4e7ec;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+html {
+  scroll-behavior: smooth;
+  color-scheme: light;
+}
+
+/* Agency storefront content column: the theme's content-width setting
+   (--site-max-width, set by themeToCssVars) replaces Tailwind's fixed
+   1280px container cap, with gutters that grow with the viewport. `:where`
+   keeps this at the same specificity as `.container` so a utility like
+   `max-w-3xl` on a specific section still wins. */
+@layer components {
+  :where([data-agency-site]) .container {
+    max-width: var(--site-max-width, 1440px);
+    padding-left: clamp(1.25rem, 4vw, 3rem);
+    padding-right: clamp(1.25rem, 4vw, 3rem);
+  }
+}
+
+/* Premium Travel is the editorial, square-cornered direction. Newer shared
+   storefront blocks (tour gallery, departures, booking card, campaigns, FAQ…)
+   are built once with rounded corners for the other directions; marking one
+   with data-sharp squares it — and its headings go italic — only when the
+   agency is on the premium direction. */
+[data-direction="premium_travel"] [data-sharp],
+[data-direction="premium_travel"] [data-sharp] * {
+  border-radius: 0 !important;
+}
+[data-direction="premium_travel"] [data-sharp] :is(h2, h3) {
+  font-family: var(--font-heading-active);
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* Site chrome and floating widgets that shouldn't appear in a printed
+   booking reference page / tour page (used by agency storefront pages). */
+@media print {
+  [data-print-hide] {
+    display: none !important;
+  }
+}
+
+/* Marketing-site motion system: a small CSS-only toolkit (no animation
+   library) used by the Reveal component and the hero's entrance. Every
+   piece is disabled under prefers-reduced-motion below. */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.8s ease both;
+}
+
+@keyframes grow-up {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+.animate-grow-up {
+  transform-origin: bottom;
+  animation: grow-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 5s ease-in-out infinite;
+}
+
+@keyframes marketing-shine {
+  from {
+    transform: translateX(-130%);
+  }
+  to {
+    transform: translateX(230%);
+  }
+}
+
+.marketing-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.marketing-shine::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.38) 50%,
+    transparent 65%
+  );
+  transform: translateX(-130%);
+}
+
+.marketing-shine:hover::after {
+  animation: marketing-shine 0.85s ease;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.7);
+    opacity: 0;
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Minimal hand-rolled "prose" styling for rendered blog Markdown — kept
+   small and dependency-free rather than pulling in @tailwindcss/typography
+   for what's otherwise just headings, lists, quotes, links and images. */
+.prose-blog {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--body-color, #344054);
+}
+
+.prose-blog > * + * {
+  margin-top: 1.1em;
+}
+
+.prose-blog h1,
+.prose-blog h2,
+.prose-blog h3,
+.prose-blog h4 {
+  font-family: var(--font-heading-active, inherit);
+  color: var(--heading-color, #101828);
+  font-weight: 600;
+  line-height: 1.3;
+  margin-top: 1.6em;
+}
+
+.prose-blog h1 {
+  font-size: 1.9em;
+}
+.prose-blog h2 {
+  font-size: 1.5em;
+}
+.prose-blog h3 {
+  font-size: 1.25em;
+}
+.prose-blog h4 {
+  font-size: 1.1em;
+}
+
+.prose-blog p {
+  margin: 0;
+}
+
+.prose-blog a {
+  color: var(--agency-primary, #4f6bff);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.prose-blog strong {
+  font-weight: 700;
+}
+
+.prose-blog ul,
+.prose-blog ol {
+  padding-left: 1.4em;
+}
+
+.prose-blog ul {
+  list-style: disc;
+}
+
+.prose-blog ol {
+  list-style: decimal;
+}
+
+.prose-blog li + li {
+  margin-top: 0.4em;
+}
+
+.prose-blog blockquote {
+  border-left: 3px solid var(--agency-primary, #4f6bff);
+  padding-left: 1em;
+  font-style: italic;
+  color: #475467;
+}
+
+.prose-blog img {
+  width: 100%;
+  border-radius: 0.75rem;
+}
+
+.prose-blog code {
+  background: #f2f4f7;
+  padding: 0.15em 0.4em;
+  border-radius: 0.3em;
+  font-size: 0.9em;
+}
+
+.prose-blog hr {
+  border: none;
+  border-top: 1px solid #e4e7ec;
+}
+
+/* ---- Marketing landing page motion ------------------------------------ */
+
+@keyframes row-in {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  70% {
+    transform: scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes draw-line {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes tab-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes caret-blink {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  50%,
+  95% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.anim-row-in {
+  animation: row-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.anim-pop-in {
+  animation: pop-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.anim-toast-in {
+  animation: toast-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.anim-slide-up {
+  animation: slide-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.anim-float-y {
+  animation: float-y 6s ease-in-out infinite;
+}
+.anim-soft-pulse {
+  animation: soft-pulse 2.4s ease-in-out infinite;
+}
+.anim-caret {
+  animation: caret-blink 1s steps(1) infinite;
+}
+.anim-marquee {
+  animation: marquee 38s linear infinite;
+}
+.anim-marquee:hover {
+  animation-play-state: paused;
+}
+.anim-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw-line 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.2s forwards;
+}
+.anim-bar {
+  transform-origin: bottom;
+  animation: grow-up 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .anim-draw {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes cursor-travel {
+  0% {
+    left: var(--x0);
+    top: var(--y0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  55%,
+  100% {
+    left: var(--x1);
+    top: var(--y1);
+    opacity: 1;
+  }
+}
+
+@keyframes click-ripple {
+  0% {
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.6);
+    opacity: 0;
+  }
+}
+
+@keyframes cursor-press {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(0.82);
+  }
+}
+
+.anim-cursor {
+  animation: cursor-travel 2.2s cubic-bezier(0.45, 0, 0.2, 1) 0.6s both;
+}
+.anim-ripple {
+  animation: click-ripple 0.9s ease-out 2.2s both;
+}
+
+/* ---- Agency storefront motion ---------------------------------------- */
+@keyframes kenburns {
+  from {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.12) translate3d(-1.5%, -1%, 0);
+  }
+}
+.anim-kenburns {
+  animation: kenburns 9s ease-out forwards;
+}
+
+@keyframes shimmer-sweep {
+  from {
+    transform: translateX(-120%);
+  }
+  to {
+    transform: translateX(220%);
+  }
+}
+.anim-shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(-120%);
+  animation: shimmer-sweep 3.4s ease-in-out infinite;
+  pointer-events: none;
+}

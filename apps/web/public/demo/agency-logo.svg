@@ -1,0 +1,8 @@
+<svg width="320" height="48" viewBox="0 0 320 48" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="24" cy="24" r="22" fill="#0E7490"/>
+  <circle cx="24" cy="17" r="5.5" fill="#FDBA74"/>
+  <path d="M6 34 L18 18 L26 28 L32 16 L42 34 Z" fill="#F8FAFC" opacity="0.95"/>
+  <path d="M6 34 L42 34 L42 36 L6 36 Z" fill="#F8FAFC" opacity="0.4"/>
+  <text x="58" y="22" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="800" fill="#101828" letter-spacing="-0.2">Demo Seyahat</text>
+  <text x="58" y="40" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="800" fill="#0E7490" letter-spacing="-0.2">Acentesi</text>
+</svg>
