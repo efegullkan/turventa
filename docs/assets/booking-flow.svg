@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="400" viewBox="0 0 1280 400" role="img" aria-label="How a booking flows through Turventa: browse the storefront, send a request, one locked database transaction, the agency is notified, the agency manages the booking" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F5F7FF"/>
+    </linearGradient>
+    <linearGradient id="prog" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8B9BFF"/>
+      <stop offset="1" stop-color="#4F6BFF"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#4F6BFF" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <style>
+    .f { font-family: Inter, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .t { font-size: 15px; font-weight: 700; fill: #101828; }
+    .d { font-size: 12.5px; fill: #475467; }
+    .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; fill: #98A2B3; }
+    .k { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; fill: #4F6BFF; }
+    .hl { opacity: 0; animation: hl 10s infinite; }
+    .h2 { animation-delay: 2s; } .h3 { animation-delay: 4s; } .h4 { animation-delay: 6s; } .h5 { animation-delay: 8s; }
+    @keyframes hl { 0% { opacity: 0; } 4% { opacity: 1; } 20% { opacity: 1; } 24% { opacity: 0; } 100% { opacity: 0; } }
+    .bar { transform-box: fill-box; transform-origin: left; animation: bar 10s linear infinite; }
+    @keyframes bar { 0% { transform: scaleX(0); opacity: 1; } 80% { transform: scaleX(1); opacity: 1; } 96% { transform: scaleX(1); opacity: 1; } 100% { transform: scaleX(1); opacity: 0; } }
+    .dot { animation: dot 10s linear infinite; }
+    @keyframes dot { 0% { transform: translateX(0); opacity: 1; } 80% { transform: translateX(992px); opacity: 1; } 96% { transform: translateX(992px); opacity: 1; } 100% { transform: translateX(992px); opacity: 0; } }
+    .node { animation: node 10s infinite; }
+    .n2 { animation-delay: 2s; } .n3 { animation-delay: 4s; } .n4 { animation-delay: 6s; } .n5 { animation-delay: 8s; }
+    @keyframes node { 0% { fill: #FFFFFF; } 2% { fill: #4F6BFF; } 100% { fill: #4F6BFF; } }
+    .pulse { transform-box: fill-box; transform-origin: center; animation: pulse 1.4s ease-out infinite; }
+    @keyframes pulse { from { transform: scale(1); opacity: .6; } to { transform: scale(2.6); opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .bar { transform: none; } .hl { opacity: 0; } }
+  </style>
+
+  <rect x="1" y="1" width="1278" height="398" rx="18" fill="url(#bg)" stroke="#E4E7EC"/>
+  <text class="f" x="40" y="50" font-size="22" font-weight="800" fill="#101828">From a click on the storefront to a confirmed trip</text>
+  <text class="f" x="40" y="74" font-size="14" fill="#667085">What happens inside Turventa when a traveller books a tour</text>
+
+  <!-- Card 1 -->
+  <g>
+    <rect x="40" y="96" width="208" height="196" rx="14" fill="#FFFFFF" stroke="#E4E7EC"/>
+    <rect class="hl h1" x="40" y="96" width="208" height="196" rx="14" fill="#F5F7FF" stroke="#4F6BFF" stroke-width="2" filter="url(#glow)"/>
+    <circle cx="74" cy="132" r="18" fill="#EEF1FF"/>
+    <g fill="none" stroke="#4F6BFF" stroke-width="2"><circle cx="74" cy="132" r="9"/><ellipse cx="74" cy="132" rx="4" ry="9"/><line x1="65" y1="132" x2="83" y2="132"/></g>
+    <text class="f k" x="102" y="128">STEP 1</text>
+    <text class="f t" x="102" y="146">Browse</text>
+    <text class="f d" x="56" y="182">Traveller opens the agency's</text>
+    <text class="f d" x="56" y="200">own storefront: tours, dates,</text>
+    <text class="f d" x="56" y="218">prices, itinerary, reviews.</text>
+    <text class="m" x="56" y="248">/agency/:slug/turlar</text>
+  </g>
+
+  <!-- Card 2 -->
+  <g>
+    <rect x="288" y="96" width="208" height="196" rx="14" fill="#FFFFFF" stroke="#E4E7EC"/>
+    <rect class="hl h2" x="288" y="96" width="208" height="196" rx="14" fill="#F5F7FF" stroke="#4F6BFF" stroke-width="2" filter="url(#glow)"/>
+    <circle cx="322" cy="132" r="18" fill="#EEF1FF"/>
+    <g fill="none" stroke="#4F6BFF" stroke-width="2" stroke-linejoin="round"><rect x="313" y="124" width="18" height="16" rx="3"/><line x1="313" y1="130" x2="331" y2="130"/><line x1="318" y1="121" x2="318" y2="126"/><line x1="326" y1="121" x2="326" y2="126"/></g>
+    <text class="f k" x="350" y="128">STEP 2</text>
+    <text class="f t" x="350" y="146">Request</text>
+    <text class="f d" x="304" y="182">Picks a departure, travellers</text>
+    <text class="f d" x="304" y="200">and a discount code. Sent</text>
+    <text class="f d" x="304" y="218">with an idempotency key.</text>
+    <text class="m" x="304" y="248">rate-limited · signed in</text>
+  </g>
+
+  <!-- Card 3 -->
+  <g>
+    <rect x="536" y="96" width="208" height="196" rx="14" fill="#FFFFFF" stroke="#E4E7EC"/>
+    <rect class="hl h3" x="536" y="96" width="208" height="196" rx="14" fill="#F5F7FF" stroke="#4F6BFF" stroke-width="2" filter="url(#glow)"/>
+    <circle cx="570" cy="132" r="18" fill="#EEF1FF"/>
+    <g fill="none" stroke="#4F6BFF" stroke-width="2"><ellipse cx="570" cy="125" rx="8" ry="3"/><path d="M562 125v14c0 1.7 3.6 3 8 3s8-1.3 8-3v-14"/><path d="M562 132c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g>
+    <text class="f k" x="598" y="128">STEP 3</text>
+    <text class="f t" x="598" y="146">Transaction</text>
+    <text class="f d" x="552" y="182">Locks the departure row and</text>
+    <text class="f d" x="552" y="200">the discount, re-checks seats,</text>
+    <text class="f d" x="552" y="218">snapshots prices, logs status.</text>
+    <text class="m" x="552" y="248">SELECT … FOR UPDATE</text>
+  </g>
+
+  <!-- Card 4 -->
+  <g>
+    <rect x="784" y="96" width="208" height="196" rx="14" fill="#FFFFFF" stroke="#E4E7EC"/>
+    <rect class="hl h4" x="784" y="96" width="208" height="196" rx="14" fill="#F5F7FF" stroke="#4F6BFF" stroke-width="2" filter="url(#glow)"/>
+    <circle cx="818" cy="132" r="18" fill="#EEF1FF"/>
+    <g fill="none" stroke="#4F6BFF" stroke-width="2" stroke-linejoin="round"><path d="M811 137v-6a7 7 0 0 1 14 0v6l2 3h-18z"/><path d="M815.5 143a2.5 2.5 0 0 0 5 0"/></g>
+    <text class="f k" x="846" y="128">STEP 4</text>
+    <text class="f t" x="846" y="146">Notify</text>
+    <text class="f d" x="800" y="182">Dashboard notification and</text>
+    <text class="f d" x="800" y="200">emails to the agency and the</text>
+    <text class="f d" x="800" y="218">traveller. Conversion logged.</text>
+    <text class="m" x="800" y="248">Resend · analytics</text>
+  </g>
+
+  <!-- Card 5 -->
+  <g>
+    <rect x="1032" y="96" width="208" height="196" rx="14" fill="#FFFFFF" stroke="#E4E7EC"/>
+    <rect class="hl h5" x="1032" y="96" width="208" height="196" rx="14" fill="#F5F7FF" stroke="#4F6BFF" stroke-width="2" filter="url(#glow)"/>
+    <circle cx="1066" cy="132" r="18" fill="#DCFAE6"/>
+    <path d="M1059 132l5 5 9-10" fill="none" stroke="#17B26A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="f k" x="1094" y="128" fill="#17B26A">STEP 5</text>
+    <text class="f t" x="1094" y="146">Manage</text>
+    <text class="f d" x="1048" y="182">Agency confirms, records</text>
+    <text class="f d" x="1048" y="200">payments and tracks it to</text>
+    <text class="f d" x="1048" y="218">completion. Portal updates.</text>
+    <text class="m" x="1048" y="248">pending → confirmed</text>
+  </g>
+
+  <!-- Progress rail -->
+  <line x1="144" y1="336" x2="1136" y2="336" stroke="#E4E7EC" stroke-width="4" stroke-linecap="round"/>
+  <rect class="bar" x="144" y="334" width="992" height="4" rx="2" fill="url(#prog)"/>
+  <g stroke="#4F6BFF" stroke-width="3">
+    <circle class="node n1" cx="144" cy="336" r="8" fill="#FFFFFF"/>
+    <circle class="node n2" cx="392" cy="336" r="8" fill="#FFFFFF"/>
+    <circle class="node n3" cx="640" cy="336" r="8" fill="#FFFFFF"/>
+    <circle class="node n4" cx="888" cy="336" r="8" fill="#FFFFFF"/>
+    <circle class="node n5" cx="1136" cy="336" r="8" fill="#FFFFFF"/>
+  </g>
+  <g class="dot">
+    <circle class="pulse" cx="144" cy="336" r="7" fill="#4F6BFF"/>
+    <circle cx="144" cy="336" r="7" fill="#4F6BFF" stroke="#FFFFFF" stroke-width="3"/>
+  </g>
+  <text class="f" x="640" y="374" text-anchor="middle" font-size="12" fill="#98A2B3">Seats and discount redemptions can never be double-booked: everything in step 3 commits or rolls back together.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTozMTcyYmRhYS04ODViLTQ3ZWItOGYyNC1jZWQyODkzNDdlMzgAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaGxSC0gb1tGe/HiuTdYfe7sAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo2ZDA2MDkxMS1hODk2LTQ4YTctYWQxYS02MGFhMjc3OWZhZTlscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoWKoZagMcjUS7j725f0CRnAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggklillX3mFfJg2wrcAmev5iaq743x3FGEzB+am0k5nVSkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaDt/47fo3ZF+52wOjsKmdkwAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIDn6fyFZjAtid7TZRGMYTd21SGNatHmvXnHdFRU11Ee2ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSGQZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjMxNzJiZGFhLTg4NWItNDdlYi04ZjI0LWNlZDI4OTM0N2UzOC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmM4Mjk1ZDcxLTdmOWEtNDExMC05NDY5LTBiNTBmNjA4N2IxN3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCSWKWVfeYV8mDbCtwCZ6/mJqrvjfHcUYTMH5qbSTmdVKJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg2o8o7S/t6FC21hRnGWAfr012FKRPoSm/sATbw0ycBI+iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggaVnY2sDfuDr5mz2MArL3B69CAp6mJ2t6xXiOlDVFG9N0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQGbGaGNJRoCp+TMUajj86cpDRSxVBmDufFAqPjVAgicLmbMiY6nKOb8OL2Lhn/sP2/G3d1s4b3KWJkzyPqYMTSc=</c2pa:manifest></metadata></svg>

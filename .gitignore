@@ -51,3 +51,6 @@ desktop.ini
 !.vscode/extensions.json
 *.swp
 .claude/
+
+# Local preview files from Claude (not part of the project)
+Claude outputs/

@@ -1,0 +1,252 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="790" viewBox="0 0 1280 790" role="img" aria-label="Feature tour: Website Studio with reorderable sections and themes, bookings with status lifecycle and partial payments, CRM timeline, and a conversion funnel report" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B1023"/>
+      <stop offset="1" stop-color="#172554"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#FFFFFF" stroke-opacity="0.04"/>
+    </pattern>
+    <linearGradient id="fun" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4F6BFF"/>
+      <stop offset="1" stop-color="#8B9BFF"/>
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <style>
+    .f { font-family: Inter, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .m { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .h { font-size: 17px; font-weight: 800; fill: #101828; }
+    .s { font-size: 12.5px; fill: #667085; }
+    .x { font-size: 12px; fill: #344054; }
+    .xs { font-size: 11px; fill: #667085; }
+
+    /* Website Studio: swap two sections, cycle the theme colour */
+    .dn { animation: dn 10s cubic-bezier(.6,0,.2,1) infinite; }
+    .up { animation: up 10s cubic-bezier(.6,0,.2,1) infinite; }
+    @keyframes dn { 0%, 30% { transform: translateY(0); } 38%, 80% { transform: translateY(var(--d)); } 88%, 100% { transform: translateY(0); } }
+    @keyframes up { 0%, 30% { transform: translateY(0); } 38%, 80% { transform: translateY(calc(var(--d) * -1)); } 88%, 100% { transform: translateY(0); } }
+    .drag { animation: drag 10s infinite; }
+    @keyframes drag { 0%, 28% { opacity: 0; } 30%, 40% { opacity: 1; } 44%, 100% { opacity: 0; } }
+    .theme { animation: theme 10s infinite; }
+    @keyframes theme { 0%, 45% { fill: #4F6BFF; } 50%, 70% { fill: #0E9384; } 75%, 95% { fill: #C11574; } 100% { fill: #4F6BFF; } }
+    .sel { animation: sel 10s infinite; }
+    @keyframes sel { 0%, 45% { transform: translateX(0); } 50%, 70% { transform: translateX(26px); } 75%, 95% { transform: translateX(52px); } 100% { transform: translateX(0); } }
+
+    /* Bookings: status lifecycle + partial payments */
+    .st1 { animation: st1 9s infinite; } .st2 { animation: st2 9s infinite; } .st3 { animation: st3 9s infinite; }
+    @keyframes st1 { 0%, 30% { opacity: 1; } 33%, 100% { opacity: 0; } }
+    @keyframes st2 { 0%, 30% { opacity: 0; } 33%, 63% { opacity: 1; } 66%, 100% { opacity: 0; } }
+    @keyframes st3 { 0%, 63% { opacity: 0; } 66%, 97% { opacity: 1; } 100% { opacity: 0; } }
+    .pay { transform-box: fill-box; transform-origin: left; animation: pay 9s cubic-bezier(.2,.8,.2,1) infinite; }
+    @keyframes pay { 0%, 36% { transform: scaleX(0); } 44%, 58% { transform: scaleX(.4); } 68%, 97% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+    .p0 { animation: p0 9s infinite; } .p1 { animation: p1 9s infinite; } .p2 { animation: p2 9s infinite; }
+    @keyframes p0 { 0%, 38% { opacity: 1; } 40%, 100% { opacity: 0; } }
+    @keyframes p1 { 0%, 38% { opacity: 0; } 40%, 64% { opacity: 1; } 66%, 100% { opacity: 0; } }
+    @keyframes p2 { 0%, 64% { opacity: 0; } 66%, 97% { opacity: 1; } 100% { opacity: 0; } }
+    .hi { opacity: 0; animation: hi 9s infinite; }
+    .hi2 { animation-name: hi2; } .hi3 { animation-name: hi3; }
+    @keyframes hi { 0% { opacity: 0; } 4%, 97% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes hi2 { 0%, 33% { opacity: 0; } 37%, 97% { opacity: 1; } 100% { opacity: 0; } }
+    @keyframes hi3 { 0%, 66% { opacity: 0; } 70%, 97% { opacity: 1; } 100% { opacity: 0; } }
+
+    /* CRM timeline */
+    .tl { opacity: 0; }
+    .tl1 { animation: tl1 10s infinite; }
+    @keyframes tl1 { 0%, 0% { opacity: 0; transform: translateX(-12px); } 6% { opacity: 1; transform: translateX(0); } 88% { opacity: 1; transform: translateX(0); } 94%, 100% { opacity: 0; } }
+    .tl2 { animation: tl2 10s infinite; }
+    @keyframes tl2 { 0%, 12% { opacity: 0; transform: translateX(-12px); } 18% { opacity: 1; transform: translateX(0); } 88% { opacity: 1; transform: translateX(0); } 94%, 100% { opacity: 0; } }
+    .tl3 { animation: tl3 10s infinite; }
+    @keyframes tl3 { 0%, 24% { opacity: 0; transform: translateX(-12px); } 30% { opacity: 1; transform: translateX(0); } 88% { opacity: 1; transform: translateX(0); } 94%, 100% { opacity: 0; } }
+    .tl4 { animation: tl4 10s infinite; }
+    @keyframes tl4 { 0%, 36% { opacity: 0; transform: translateX(-12px); } 42% { opacity: 1; transform: translateX(0); } 88% { opacity: 1; transform: translateX(0); } 94%, 100% { opacity: 0; } }
+
+    /* Funnel */
+    .fb { transform-box: fill-box; transform-origin: left; }
+    .fb1 { animation: fb1 8s cubic-bezier(.2,.8,.2,1) infinite; }
+    @keyframes fb1 { 0%, 0% { transform: scaleX(0); } 16%, 88% { transform: scaleX(1); } 95%, 100% { transform: scaleX(0); } }
+    .fb2 { animation: fb2 8s cubic-bezier(.2,.8,.2,1) infinite; }
+    @keyframes fb2 { 0%, 3% { transform: scaleX(0); } 19%, 88% { transform: scaleX(1); } 95%, 100% { transform: scaleX(0); } }
+    .fb3 { animation: fb3 8s cubic-bezier(.2,.8,.2,1) infinite; }
+    @keyframes fb3 { 0%, 6% { transform: scaleX(0); } 22%, 88% { transform: scaleX(1); } 95%, 100% { transform: scaleX(0); } }
+    .fb4 { animation: fb4 8s cubic-bezier(.2,.8,.2,1) infinite; }
+    @keyframes fb4 { 0%, 9% { transform: scaleX(0); } 25%, 88% { transform: scaleX(1); } 95%, 100% { transform: scaleX(0); } }
+    .fl { opacity: 0; animation: fl 8s infinite; }
+    @keyframes fl { 0%, 24% { opacity: 0; } 30%, 86% { opacity: 1; } 90%, 100% { opacity: 0; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+      .tl, .fl, .hi { opacity: 1 !important; }
+      .st2, .st3, .p1, .p2 { opacity: 0 !important; }
+    }
+  </style>
+
+  <rect width="1280" height="790" rx="20" fill="url(#bg)"/>
+  <rect width="1280" height="790" rx="20" fill="url(#grid)"/>
+
+  <!-- ============ Panel 1: Website Studio ============ -->
+  <g transform="translate(32 32)">
+    <rect width="592" height="355" rx="18" fill="#FFFFFF" filter="url(#sh)"/>
+    <rect x="24" y="22" width="36" height="36" rx="10" fill="#EEF1FF"/>
+    <g fill="none" stroke="#4F6BFF" stroke-width="2" stroke-linejoin="round"><rect x="32" y="31" width="20" height="18" rx="3"/><line x1="32" y1="36" x2="52" y2="36"/><line x1="40" y1="36" x2="40" y2="49"/></g>
+    <text class="f h" x="74" y="38">Website Studio</text>
+    <text class="f s" x="74" y="56">Every agency designs its own storefront, no code needed</text>
+
+    <!-- editor list -->
+    <rect x="24" y="80" width="200" height="250" rx="12" fill="#F8FAFC" stroke="#E4E7EC"/>
+    <text class="f xs" x="38" y="102" font-weight="700" letter-spacing="1" style="fill:#98A2B3">HOME PAGE SECTIONS</text>
+    <g class="f x">
+      <rect x="36" y="114" width="176" height="36" rx="8" fill="#FFFFFF" stroke="#E4E7EC"/><text x="66" y="137">Hero</text>
+      <g class="dn" style="--d: 44px">
+        <rect x="36" y="158" width="176" height="36" rx="8" fill="#FFFFFF" stroke="#4F6BFF" stroke-width="1.5"/><text x="66" y="181">Featured tours</text><g fill="#98A2B3"><circle cx="50" cy="173" r="1.6"/><circle cx="50" cy="179" r="1.6"/><circle cx="55" cy="173" r="1.6"/><circle cx="55" cy="179" r="1.6"/></g>
+        <g class="drag"><rect x="176" y="168" width="28" height="16" rx="8" fill="#4F6BFF"/><path d="M186 174l4-4 4 4M186 178l4 4 4-4" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+      </g>
+      <g class="up" style="--d: 44px">
+        <rect x="36" y="202" width="176" height="36" rx="8" fill="#FFFFFF" stroke="#E4E7EC"/><text x="66" y="225">Why choose us</text><g fill="#98A2B3"><circle cx="50" cy="217" r="1.6"/><circle cx="50" cy="223" r="1.6"/><circle cx="55" cy="217" r="1.6"/><circle cx="55" cy="223" r="1.6"/></g>
+      </g>
+      <rect x="36" y="246" width="176" height="36" rx="8" fill="#FFFFFF" stroke="#E4E7EC"/><text x="66" y="269">FAQ</text>
+    </g>
+    <g fill="#98A2B3"><circle cx="50" cy="129" r="1.6"/><circle cx="50" cy="135" r="1.6"/><circle cx="55" cy="129" r="1.6"/><circle cx="55" cy="135" r="1.6"/><circle cx="50" cy="261" r="1.6"/><circle cx="50" cy="267" r="1.6"/><circle cx="55" cy="261" r="1.6"/><circle cx="55" cy="267" r="1.6"/></g>
+    <text class="f xs" x="38" y="306" font-weight="700" letter-spacing="1" style="fill:#98A2B3">THEME</text>
+    <circle cx="104" cy="302" r="9" fill="#4F6BFF"/><circle cx="130" cy="302" r="9" fill="#0E9384"/><circle cx="156" cy="302" r="9" fill="#C11574"/>
+    <circle class="sel" cx="104" cy="302" r="13" fill="none" stroke="#101828" stroke-width="2"/>
+
+    <!-- live preview -->
+    <rect x="240" y="80" width="328" height="250" rx="12" fill="#FFFFFF" stroke="#E4E7EC"/>
+    <path d="M252 80h304a12 12 0 0 1 12 12v12H240V92a12 12 0 0 1 12-12z" fill="#F2F4F7"/>
+    <circle cx="254" cy="92" r="3.5" fill="#FDA29B"/><circle cx="266" cy="92" r="3.5" fill="#FEC84B"/><circle cx="278" cy="92" r="3.5" fill="#75E0A7"/>
+    <text class="m" x="404" y="96" text-anchor="middle" font-size="10" fill="#98A2B3">/agency/anadolu-tours</text>
+    <rect class="theme" x="252" y="114" width="304" height="64" rx="8" fill="#4F6BFF"/>
+    <rect x="266" y="130" width="140" height="10" rx="5" fill="#FFFFFF"/>
+    <rect x="266" y="148" width="96" height="7" rx="3.5" fill="#FFFFFF" fill-opacity="0.7"/>
+    <rect x="478" y="138" width="64" height="22" rx="11" fill="#FFFFFF"/>
+    <g class="dn" style="--d: 54px">
+      <rect x="252" y="186" width="304" height="46" rx="8" fill="#F8FAFC" stroke="#E4E7EC"/>
+      <rect x="262" y="194" width="68" height="30" rx="5" fill="#D1E0FF"/><rect x="338" y="194" width="68" height="30" rx="5" fill="#D1FADF"/><rect x="414" y="194" width="68" height="30" rx="5" fill="#FEF0C7"/><rect x="490" y="194" width="56" height="30" rx="5" fill="#FCE7F6"/>
+    </g>
+    <g class="up" style="--d: 54px">
+      <rect x="252" y="240" width="304" height="46" rx="8" fill="#F8FAFC" stroke="#E4E7EC"/>
+      <circle cx="274" cy="263" r="9" fill="#E4E7EC"/><rect x="290" y="259" width="70" height="8" rx="4" fill="#D0D5DD"/>
+      <circle cx="384" cy="263" r="9" fill="#E4E7EC"/><rect x="400" y="259" width="60" height="8" rx="4" fill="#D0D5DD"/>
+      <circle cx="484" cy="263" r="9" fill="#E4E7EC"/><rect x="500" y="259" width="44" height="8" rx="4" fill="#D0D5DD"/>
+    </g>
+    <rect x="252" y="294" width="304" height="26" rx="8" fill="#F8FAFC" stroke="#E4E7EC"/>
+    <rect x="264" y="304" width="120" height="7" rx="3.5" fill="#D0D5DD"/>
+  </g>
+
+  <!-- ============ Panel 2: Bookings ============ -->
+  <g transform="translate(656 32)">
+    <rect width="592" height="355" rx="18" fill="#FFFFFF" filter="url(#sh)"/>
+    <rect x="24" y="22" width="36" height="36" rx="10" fill="#EEF1FF"/>
+    <g fill="none" stroke="#4F6BFF" stroke-width="2" stroke-linejoin="round"><rect x="33" y="30" width="18" height="20" rx="3"/><line x1="38" y1="37" x2="46" y2="37"/><line x1="38" y1="42" x2="46" y2="42"/></g>
+    <text class="f h" x="74" y="38">Bookings &amp; payments</text>
+    <text class="f s" x="74" y="56">A strict status lifecycle, partial payments and a full audit trail</text>
+
+    <rect x="24" y="80" width="544" height="96" rx="12" fill="#F8FAFC" stroke="#E4E7EC"/>
+    <rect x="40" y="96" width="64" height="64" rx="10" fill="#FEF0C7"/>
+    <path d="M58 140c0-10 6-18 14-18s14 8 14 18" fill="#F79009" fill-opacity="0.35"/><circle cx="72" cy="114" r="8" fill="#F79009"/>
+    <text class="m" x="120" y="108" font-size="11" fill="#667085">TRV-7Q2MX4KA</text>
+    <text class="f" x="120" y="130" font-size="15" font-weight="700" fill="#101828">Cappadocia Balloon &amp; Valleys</text>
+    <text class="f xs" x="120" y="150">14 May · 2 adults, 1 child · Elif Yıldız</text>
+    <g class="f" font-size="12" font-weight="700">
+      <g class="st1"><rect x="444" y="96" width="108" height="28" rx="14" fill="#FEF0C7"/><circle cx="462" cy="110" r="4" fill="#F79009"/><text x="474" y="114" fill="#B54708">Pending</text></g>
+      <g class="st2" opacity="0"><rect x="444" y="96" width="108" height="28" rx="14" fill="#DCFAE6"/><circle cx="462" cy="110" r="4" fill="#17B26A"/><text x="474" y="114" fill="#067647">Confirmed</text></g>
+      <g class="st3" opacity="0"><rect x="444" y="96" width="108" height="28" rx="14" fill="#D1E9FF"/><circle cx="462" cy="110" r="4" fill="#2E90FA"/><text x="474" y="114" fill="#175CD3">Completed</text></g>
+    </g>
+
+    <text class="f x" x="24" y="208" font-weight="700">Payments</text>
+    <g class="f xs">
+      <text class="p0" x="568" y="208" text-anchor="end">₺0 of ₺18.000</text>
+      <text class="p1" x="568" y="208" text-anchor="end" opacity="0">₺7.200 deposit · ₺10.800 due</text>
+      <text class="p2" x="568" y="208" text-anchor="end" opacity="0" style="fill:#067647; font-weight:700">Paid in full</text>
+    </g>
+    <rect x="24" y="218" width="544" height="12" rx="6" fill="#F2F4F7"/>
+    <rect class="pay" x="24" y="218" width="544" height="12" rx="6" fill="#17B26A"/>
+
+    <text class="f x" x="24" y="262" font-weight="700">Status history</text>
+    <line x1="34" y1="276" x2="34" y2="330" stroke="#E4E7EC" stroke-width="2"/>
+    <g class="hi hi1"><circle cx="34" cy="280" r="5" fill="#F79009"/><text class="f xs" x="48" y="284">Request received from the storefront</text></g>
+    <g class="hi hi2"><circle cx="34" cy="303" r="5" fill="#17B26A"/><text class="f xs" x="48" y="307">Confirmed by Mert (agency staff) · deposit recorded</text></g>
+    <g class="hi hi3"><circle cx="34" cy="326" r="5" fill="#2E90FA"/><text class="f xs" x="48" y="330">Trip completed · balance paid</text></g>
+  </g>
+
+  <!-- ============ Panel 3: CRM ============ -->
+  <g transform="translate(32 410)">
+    <rect width="592" height="348" rx="18" fill="#FFFFFF" filter="url(#sh)"/>
+    <rect x="24" y="22" width="36" height="36" rx="10" fill="#EEF1FF"/>
+    <g fill="none" stroke="#4F6BFF" stroke-width="2"><circle cx="42" cy="36" r="5"/><path d="M33 50c1.5-5 5-7 9-7s7.5 2 9 7"/></g>
+    <text class="f h" x="74" y="38">Customer CRM</text>
+    <text class="f s" x="74" y="56">Profiles, activity timeline, notes and follow-up tasks</text>
+
+    <rect x="24" y="80" width="196" height="244" rx="12" fill="#F8FAFC" stroke="#E4E7EC"/>
+    <circle cx="122" cy="128" r="30" fill="#E0E7FF"/>
+    <text class="f" x="122" y="137" text-anchor="middle" font-size="22" font-weight="800" fill="#4F6BFF">EY</text>
+    <text class="f" x="122" y="182" text-anchor="middle" font-size="15" font-weight="700" fill="#101828">Elif Yıldız</text>
+    <text class="f xs" x="122" y="200" text-anchor="middle">Customer since 2024</text>
+    <g class="f" font-size="11" font-weight="700">
+      <rect x="44" y="214" width="62" height="22" rx="11" fill="#FCE7F6"/><text x="75" y="229" text-anchor="middle" fill="#C11574">VIP</text>
+      <rect x="112" y="214" width="88" height="22" rx="11" fill="#D1E0FF"/><text x="156" y="229" text-anchor="middle" fill="#3538CD">Repeat guest</text>
+    </g>
+    <line x1="40" y1="252" x2="204" y2="252" stroke="#E4E7EC"/>
+    <text class="f xs" x="40" y="276">Bookings</text><text class="f x" x="204" y="276" text-anchor="end" font-weight="700">4</text>
+    <text class="f xs" x="40" y="300">Lifetime value</text><text class="f x" x="204" y="300" text-anchor="end" font-weight="700">₺46.900</text>
+
+    <text class="f x" x="244" y="98" font-weight="700">Activity</text>
+    <line x1="254" y1="116" x2="254" y2="316" stroke="#E4E7EC" stroke-width="2"/>
+    <g class="tl tl1">
+      <circle cx="254" cy="124" r="6" fill="#4F6BFF"/>
+      <rect x="270" y="110" width="298" height="42" rx="10" fill="#F8FAFC" stroke="#E4E7EC"/>
+      <text class="f x" x="284" y="128" font-weight="700">Booking created</text><text class="f xs" x="284" y="144">Cappadocia Balloon &amp; Valleys · 3 travellers</text>
+    </g>
+    <g class="tl tl2">
+      <circle cx="254" cy="174" r="6" fill="#F79009"/>
+      <rect x="270" y="160" width="298" height="42" rx="10" fill="#F8FAFC" stroke="#E4E7EC"/>
+      <text class="f x" x="284" y="178" font-weight="700">Note added</text><text class="f xs" x="284" y="194">Prefers a window seat, vegetarian meals</text>
+    </g>
+    <g class="tl tl3">
+      <circle cx="254" cy="224" r="6" fill="#C11574"/>
+      <rect x="270" y="210" width="298" height="42" rx="10" fill="#F8FAFC" stroke="#E4E7EC"/>
+      <text class="f x" x="284" y="228" font-weight="700">Task · call back</text><text class="f xs" x="284" y="244">Offer the autumn Nemrut tour · due Friday</text>
+    </g>
+    <g class="tl tl4">
+      <circle cx="254" cy="274" r="6" fill="#17B26A"/>
+      <rect x="270" y="260" width="298" height="42" rx="10" fill="#F8FAFC" stroke="#E4E7EC"/>
+      <text class="f x" x="284" y="278" font-weight="700">Payment received</text><text class="f xs" x="284" y="294">₺7.200 deposit · bank transfer</text>
+    </g>
+  </g>
+
+  <!-- ============ Panel 4: Reports ============ -->
+  <g transform="translate(656 410)">
+    <rect width="592" height="348" rx="18" fill="#FFFFFF" filter="url(#sh)"/>
+    <rect x="24" y="22" width="36" height="36" rx="10" fill="#EEF1FF"/>
+    <g fill="#4F6BFF"><rect x="32" y="40" width="5" height="10" rx="1.5"/><rect x="40" y="34" width="5" height="16" rx="1.5"/><rect x="48" y="29" width="5" height="21" rx="1.5"/></g>
+    <text class="f h" x="74" y="38">Reports &amp; conversion funnel</text>
+    <text class="f s" x="74" y="56">From storefront visit to booking, attributed by UTM source</text>
+
+    <g class="f">
+      <text class="x" x="24" y="102" font-weight="700">Storefront visitors</text>
+      <rect x="24" y="110" width="544" height="30" rx="8" fill="#F2F4F7"/>
+      <rect class="fb fb1" x="24" y="110" width="544" height="30" rx="8" fill="url(#fun)"/>
+      <text class="fl" x="556" y="130" text-anchor="end" font-size="12" font-weight="700" fill="#FFFFFF">100%</text>
+
+      <text class="x" x="24" y="166" font-weight="700">Viewed a tour</text>
+      <rect x="24" y="174" width="544" height="30" rx="8" fill="#F2F4F7"/>
+      <rect class="fb fb2" x="24" y="174" width="337" height="30" rx="8" fill="url(#fun)"/>
+      <text class="fl" x="349" y="194" text-anchor="end" font-size="12" font-weight="700" fill="#FFFFFF">62%</text>
+
+      <text class="x" x="24" y="230" font-weight="700">Started the booking form</text>
+      <rect x="24" y="238" width="544" height="30" rx="8" fill="#F2F4F7"/>
+      <rect class="fb fb3" x="24" y="238" width="152" height="30" rx="8" fill="url(#fun)"/>
+      <text class="fl" x="164" y="258" text-anchor="end" font-size="12" font-weight="700" fill="#FFFFFF">28%</text>
+
+      <text class="x" x="24" y="294" font-weight="700">Booked</text>
+      <rect x="24" y="302" width="544" height="30" rx="8" fill="#F2F4F7"/>
+      <rect class="fb fb4" x="24" y="302" width="60" height="30" rx="8" fill="#17B26A"/>
+      <text class="fl" x="96" y="322" font-size="12" font-weight="700" fill="#067647">11%</text>
+    </g>
+  </g>
+
+  <text class="f" x="640" y="778" text-anchor="middle" font-size="11" fill="#7D89B0">Illustrative mock-ups of real Turventa modules · sample data</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTozMmRlYzYzNi1iNjNjLTQ1MWEtODlkZS1kNDA2MTNjMDhkM2UAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaFzlVMMpvH10pWmJbeUHqAgAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo1Yzk2YmU4NC1hODliLTRlZmEtOGJjOS1hZDhlOTBiMjhlMTdscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNolvN7OKLgKjKkco5RV8GV7wAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggWfFfTPS1ZmHvtVpO37bfSrip+NALY0ZEzhExAOjw6MukZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaGj+I9Y/MnLCecIRuG04KJQAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIBCqrDfivpj7P9o0xlhlKBPZgfEEGP64udK6Sjs+XwkdZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GUvdZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjMyZGVjNjM2LWI2M2MtNDUxYS04OWRlLWQ0MDYxM2MwOGQzZS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjQxZDBhYjgzLTVjYjQtNDQzMC1iYTkzLTM0NGIyMzc3MmUyNnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCBZ8V9M9LVmYe+1Wk7ftt9KuKn40AtjRkTOETEA6PDoy6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggqXYPz+BWMLBeiwPtN9fZBgfWyuPuG3BGdxE5gSvhpy2iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggTpjK7Z2ZD/Na+Sny+Xjoyf5gN5OPoQmbP33oFLeiNyt0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQGp+xQqwy2sDVCgJjWuaG0fidsz3pn9rHhPm4WTyVCmuS1z8Wz0D+zgvdvf6T4J3bl3T5sKYkgGzEXF/S70o0R4=</c2pa:manifest></metadata></svg>

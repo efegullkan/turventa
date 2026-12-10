@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="340" viewBox="0 0 1280 340" role="img" aria-label="Every API request passes seven layers: security headers and CORS, rate limits, JWT verification, a live account check, module permissions, plan feature gates and tenant-scoped services" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#F5F7FF"/>
+    </linearGradient>
+    <linearGradient id="prog" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8B9BFF"/>
+      <stop offset="1" stop-color="#4F6BFF"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .f { font-family: Inter, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .t { font-size: 13.5px; font-weight: 700; fill: #101828; }
+    .d { font-size: 11.5px; fill: #475467; }
+    .n { font-size: 11px; font-weight: 800; fill: #4F6BFF; letter-spacing: 1px; }
+    .tick { transform-box: fill-box; transform-origin: center; }
+    .on, .tick { opacity: 0; }
+    .tick { transform-box: fill-box; transform-origin: center; }
+    .o1 { animation: on1 9s infinite; } .k1 { animation: tk1 9s infinite; }
+    @keyframes on1 { 0%, 4.5% { opacity: 0; } 6.0% { opacity: 1; } 94% { opacity: 1; } 97%, 100% { opacity: 0; } }
+    @keyframes tk1 { 0%, 5.5% { opacity: 0; transform: scale(.4); } 8.5% { opacity: 1; transform: scale(1); } 94% { opacity: 1; transform: scale(1); } 97%, 100% { opacity: 0; } }
+    .o2 { animation: on2 9s infinite; } .k2 { animation: tk2 9s infinite; }
+    @keyframes on2 { 0%, 16.6% { opacity: 0; } 18.1% { opacity: 1; } 94% { opacity: 1; } 97%, 100% { opacity: 0; } }
+    @keyframes tk2 { 0%, 17.6% { opacity: 0; transform: scale(.4); } 20.6% { opacity: 1; transform: scale(1); } 94% { opacity: 1; transform: scale(1); } 97%, 100% { opacity: 0; } }
+    .o3 { animation: on3 9s infinite; } .k3 { animation: tk3 9s infinite; }
+    @keyframes on3 { 0%, 28.7% { opacity: 0; } 30.2% { opacity: 1; } 94% { opacity: 1; } 97%, 100% { opacity: 0; } }
+    @keyframes tk3 { 0%, 29.7% { opacity: 0; transform: scale(.4); } 32.7% { opacity: 1; transform: scale(1); } 94% { opacity: 1; transform: scale(1); } 97%, 100% { opacity: 0; } }
+    .o4 { animation: on4 9s infinite; } .k4 { animation: tk4 9s infinite; }
+    @keyframes on4 { 0%, 40.9% { opacity: 0; } 42.4% { opacity: 1; } 94% { opacity: 1; } 97%, 100% { opacity: 0; } }
+    @keyframes tk4 { 0%, 41.9% { opacity: 0; transform: scale(.4); } 44.9% { opacity: 1; transform: scale(1); } 94% { opacity: 1; transform: scale(1); } 97%, 100% { opacity: 0; } }
+    .o5 { animation: on5 9s infinite; } .k5 { animation: tk5 9s infinite; }
+    @keyframes on5 { 0%, 53.0% { opacity: 0; } 54.5% { opacity: 1; } 94% { opacity: 1; } 97%, 100% { opacity: 0; } }
+    @keyframes tk5 { 0%, 54.0% { opacity: 0; transform: scale(.4); } 57.0% { opacity: 1; transform: scale(1); } 94% { opacity: 1; transform: scale(1); } 97%, 100% { opacity: 0; } }
+    .o6 { animation: on6 9s infinite; } .k6 { animation: tk6 9s infinite; }
+    @keyframes on6 { 0%, 65.2% { opacity: 0; } 66.7% { opacity: 1; } 94% { opacity: 1; } 97%, 100% { opacity: 0; } }
+    @keyframes tk6 { 0%, 66.2% { opacity: 0; transform: scale(.4); } 69.2% { opacity: 1; transform: scale(1); } 94% { opacity: 1; transform: scale(1); } 97%, 100% { opacity: 0; } }
+    .o7 { animation: on7 9s infinite; } .k7 { animation: tk7 9s infinite; }
+    @keyframes on7 { 0%, 77.3% { opacity: 0; } 78.8% { opacity: 1; } 94% { opacity: 1; } 97%, 100% { opacity: 0; } }
+    @keyframes tk7 { 0%, 78.3% { opacity: 0; transform: scale(.4); } 81.3% { opacity: 1; transform: scale(1); } 94% { opacity: 1; transform: scale(1); } 97%, 100% { opacity: 0; } }
+    .bar { transform-box: fill-box; transform-origin: left; animation: bar 9s linear infinite; }
+    @keyframes bar { 0% { transform: scaleX(0); opacity: 1; } 77.7% { transform: scaleX(1); opacity: 1; } 92% { opacity: 1; } 97%, 100% { transform: scaleX(1); opacity: 0; } }
+    .pkt { animation: pkt 9s linear infinite; }
+    @keyframes pkt { 0% { transform: translateX(0); opacity: 1; } 77.7% { transform: translateX(1100px); opacity: 1; } 92% { opacity: 1; } 97%, 100% { transform: translateX(1100px); opacity: 0; } }
+    .ok { opacity: 0; animation: ok 9s infinite; }
+    @keyframes ok { 0%, 76% { opacity: 0; transform: translateY(6px); } 80% { opacity: 1; transform: translateY(0); } 94% { opacity: 1; } 98%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .tick, .ok { opacity: 1 !important; } }
+  </style>
+
+  <rect x="1" y="1" width="1278" height="338" rx="18" fill="url(#bg)" stroke="#E4E7EC"/>
+  <text class="f" x="40" y="50" font-size="22" font-weight="800" fill="#101828">Every API request passes seven checks</text>
+  <text class="f" x="40" y="74" font-size="14" fill="#667085">Defence in depth: a request that fails any layer never reaches business logic.</text>
+
+  <g class="ok">
+    <rect x="1080" y="30" width="160" height="40" rx="20" fill="#DCFAE6" stroke="#75E0A7"/>
+    <path d="M1100 50l6 6 10-12" fill="none" stroke="#17B26A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <text class="f" x="1126" y="56" font-size="15" font-weight="800" fill="#067647">200 OK</text>
+  </g>
+
+  <!-- gates: x = 40 + i*172, width 158 -->
+  <g class="f">
+    <!-- 1 -->
+    <rect x="40" y="100" width="158" height="164" rx="14" fill="#FFFFFF" stroke="#E4E7EC"/>
+    <rect class="on o1" x="40" y="100" width="158" height="164" rx="14" fill="#F5F7FF" stroke="#4F6BFF" stroke-width="2"/>
+    <text class="n" x="56" y="126">01</text>
+    <text class="t" x="56" y="150">Headers &amp; CORS</text>
+    <text class="d" x="56" y="174">helmet security</text>
+    <text class="d" x="56" y="191">headers, one allowed</text>
+    <text class="d" x="56" y="208">origin, 1 MB body limit</text>
+    <g class="tick k1"><circle cx="178" cy="122" r="10" fill="#17B26A"/><path d="M173 122l3.5 3.5 6-7" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+
+    <!-- 2 -->
+    <rect x="212" y="100" width="158" height="164" rx="14" fill="#FFFFFF" stroke="#E4E7EC"/>
+    <rect class="on o2" x="212" y="100" width="158" height="164" rx="14" fill="#F5F7FF" stroke="#4F6BFF" stroke-width="2"/>
+    <text class="n" x="228" y="126">02</text>
+    <text class="t" x="228" y="150">Rate limits</text>
+    <text class="d" x="228" y="174">separate quotas for</text>
+    <text class="d" x="228" y="191">login, signup, reset,</text>
+    <text class="d" x="228" y="208">booking, uploads…</text>
+    <g class="tick k2"><circle cx="350" cy="122" r="10" fill="#17B26A"/><path d="M345 122l3.5 3.5 6-7" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+
+    <!-- 3 -->
+    <rect x="384" y="100" width="158" height="164" rx="14" fill="#FFFFFF" stroke="#E4E7EC"/>
+    <rect class="on o3" x="384" y="100" width="158" height="164" rx="14" fill="#F5F7FF" stroke="#4F6BFF" stroke-width="2"/>
+    <text class="n" x="400" y="126">03</text>
+    <text class="t" x="400" y="150">JWT</text>
+    <text class="d" x="400" y="174">signature and expiry;</text>
+    <text class="d" x="400" y="191">weak secrets refused</text>
+    <text class="d" x="400" y="208">at boot in production</text>
+    <g class="tick k3"><circle cx="522" cy="122" r="10" fill="#17B26A"/><path d="M517 122l3.5 3.5 6-7" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+
+    <!-- 4 -->
+    <rect x="556" y="100" width="158" height="164" rx="14" fill="#FFFFFF" stroke="#E4E7EC"/>
+    <rect class="on o4" x="556" y="100" width="158" height="164" rx="14" fill="#F5F7FF" stroke="#4F6BFF" stroke-width="2"/>
+    <text class="n" x="572" y="126">04</text>
+    <text class="t" x="572" y="150">Live account</text>
+    <text class="d" x="572" y="174">agency not suspended,</text>
+    <text class="d" x="572" y="191">user active, token</text>
+    <text class="d" x="572" y="208">version still current</text>
+    <g class="tick k4"><circle cx="694" cy="122" r="10" fill="#17B26A"/><path d="M689 122l3.5 3.5 6-7" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+
+    <!-- 5 -->
+    <rect x="728" y="100" width="158" height="164" rx="14" fill="#FFFFFF" stroke="#E4E7EC"/>
+    <rect class="on o5" x="728" y="100" width="158" height="164" rx="14" fill="#F5F7FF" stroke="#4F6BFF" stroke-width="2"/>
+    <text class="n" x="744" y="126">05</text>
+    <text class="t" x="744" y="150">Permissions</text>
+    <text class="d" x="744" y="174">per-module rights:</text>
+    <text class="d" x="744" y="191">bookings.view,</text>
+    <text class="d" x="744" y="208">tours.manage …</text>
+    <g class="tick k5"><circle cx="866" cy="122" r="10" fill="#17B26A"/><path d="M861 122l3.5 3.5 6-7" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+
+    <!-- 6 -->
+    <rect x="900" y="100" width="158" height="164" rx="14" fill="#FFFFFF" stroke="#E4E7EC"/>
+    <rect class="on o6" x="900" y="100" width="158" height="164" rx="14" fill="#F5F7FF" stroke="#4F6BFF" stroke-width="2"/>
+    <text class="n" x="916" y="126">06</text>
+    <text class="t" x="916" y="150">Plan gates</text>
+    <text class="d" x="916" y="174">feature in the plan?</text>
+    <text class="d" x="916" y="191">lapsed subscription →</text>
+    <text class="d" x="916" y="208">read-only, no data lost</text>
+    <g class="tick k6"><circle cx="1038" cy="122" r="10" fill="#17B26A"/><path d="M1033 122l3.5 3.5 6-7" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+
+    <!-- 7 -->
+    <rect x="1072" y="100" width="168" height="164" rx="14" fill="#101828"/>
+    <rect class="on o7" x="1072" y="100" width="168" height="164" rx="14" fill="#172554" stroke="#8B9BFF" stroke-width="2"/>
+    <text class="n" x="1088" y="126" style="fill:#8B9BFF">07</text>
+    <text class="t" x="1088" y="150" style="fill:#FFFFFF">Scoped service</text>
+    <text class="d" x="1088" y="174" style="fill:#C7CEE6">business rules run</text>
+    <text class="d" x="1088" y="191" style="fill:#C7CEE6">only on the caller's</text>
+    <text class="d" x="1088" y="208" style="fill:#C7CEE6">own acenta_id rows</text>
+    <g class="tick k7"><circle cx="1220" cy="122" r="10" fill="#17B26A"/><path d="M1215 122l3.5 3.5 6-7" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </g>
+
+  <!-- rail -->
+  <line x1="119" y1="296" x2="1156" y2="296" stroke="#E4E7EC" stroke-width="4" stroke-linecap="round"/>
+  <rect class="bar" x="56" y="294" width="1100" height="4" rx="2" fill="url(#prog)"/>
+  <g class="pkt">
+    <rect x="16" y="284" width="80" height="24" rx="12" fill="#4F6BFF"/>
+    <text class="f" x="56" y="300" text-anchor="middle" font-size="11" font-weight="700" fill="#FFFFFF">request</text>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTplMDk2N2Y2ZC05ZWQ4LTQxZjMtOWM5Ni04OGI1YTM4YzdhN2UAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaHgBrgEdArKcDOBM5zJSDYQAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDowNDMwMmVkOC0xYzI0LTQ1Y2YtODk4Mi0wODAyYjc2MTYwM2ZscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNotrftxrm7vtW37QSIT45RpwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggdS1ovygbCi3phB6HGiaoqCCsygHgxw/jb9kJgcoFuc+kZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaFLnprVejx9AjKIyOV00uskAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIASxTDKRiFHz6fr5mdRSuQRXBGn4WPejBRTloWcr5LiNZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSsWZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmUwOTY3ZjZkLTllZDgtNDFmMy05Yzk2LTg4YjVhMzhjN2E3ZS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmNlY2QwMTllLWYyYmEtNDY1Mi04NWY4LTdlYzlmM2QyNzI0NXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCB1LWi/KBsKLemEHocaJqioIKzKAeDHD+Nv2QmBygW5z6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg/DuprnKcAfcAX8ik293v1cmBmamzAGoZBIe+9X+roWmiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggzUlO+vjTmYVjEopeWpHLx93jvl8GsFm8dyaygwEgG7t0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQP7o7ZyahWzwxsM7MYEGua8nBBsjtkKPU5cVz82JL+qlsjkH6viJK52o4UYwmVnC6bj6rdBm0l+uL6WqYnxysMI=</c2pa:manifest></metadata></svg>

@@ -1,10 +1,8 @@
 <div align="center">
 
-<img src="docs/assets/banner.svg" alt="Turventa — the operating system for modern travel agencies" width="100%" />
+<img src="docs/assets/hero.svg" alt="Turventa — the operating system for modern travel agencies" width="100%" />
 
-<br />
-
-**A production-grade, multi-tenant B2B SaaS that gives every travel agency its own booking engine, CRM, marketing tools and branded website.**
+<h3>A production-grade, multi-tenant B2B SaaS that gives every travel agency<br/>its own booking engine, CRM, marketing tools and branded website.</h3>
 
 [![CI](https://github.com/efegullkan/turventa/actions/workflows/ci.yml/badge.svg)](https://github.com/efegullkan/turventa/actions/workflows/ci.yml)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
@@ -14,80 +12,137 @@
 ![Express](https://img.shields.io/badge/Express-4-000000?logo=express&logoColor=white)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?logo=tailwindcss&logoColor=white)
-![Vitest](https://img.shields.io/badge/Tested_with-Vitest-6E9F18?logo=vitest&logoColor=white)
+![Tests](https://img.shields.io/badge/API_tests-397-17B26A?logo=vitest&logoColor=white)
 
-**English** · [Türkçe](README.tr.md)
+[**Features**](#-features) &nbsp;·&nbsp; [**How it works**](#-how-a-booking-works) &nbsp;·&nbsp; [**Architecture**](#-architecture) &nbsp;·&nbsp; [**Security**](#-security-by-design) &nbsp;·&nbsp; [**Quick start**](#-quick-start) &nbsp;·&nbsp; [**Türkçe**](README.tr.md)
 
 </div>
 
----
+<img src="docs/assets/stats.svg" alt="~70k lines of TypeScript · 397 automated API tests · 223 REST API endpoints · 55 migrations · 36 data models · 82 pages" width="100%" />
 
-## Table of contents
+## 🎯 Why Turventa?
 
-- [Overview](#overview)
-- [Features](#features)
-- [Architecture](#architecture)
-- [Engineering highlights](#engineering-highlights)
-- [Tech stack](#tech-stack)
-- [Getting started](#getting-started)
-- [Testing](#testing)
-- [Configuration](#configuration)
-- [Deployment checklist](#deployment-checklist)
-- [Project structure](#project-structure)
-- [About the author](#about-the-author)
+<table>
+<tr>
+<td width="33%" valign="top">
 
-## Overview
+#### The problem
+Small and mid-sized travel agencies run on spreadsheets, WhatsApp threads and a website they cannot update. Seats get double-booked, payments are tracked by hand, and customers drift away after their first trip.
 
-**Turventa** is an all-in-one platform for professional travel agencies. An agency signs up, picks a plan, and immediately gets:
+</td>
+<td width="33%" valign="top">
 
-- a **dashboard** to run tours, departures, bookings, customers, campaigns and a team,
-- a **public storefront** (`/agency/<slug>`) with its own branding, pages, blog and online booking,
-- a **customer portal** where travellers sign in, follow their bookings, save favourites and leave reviews.
+#### The solution
+One platform for the whole business: tours and dated departures, live seat capacity, bookings and payments, a customer CRM, campaigns, reports, and a branded website that takes bookings by itself.
 
-On top of that sits a **platform admin panel** to manage agencies, subscription plans, offers and sales demos.
+</td>
+<td width="33%" valign="top">
 
-Everything is built as one **multi-tenant** system: one codebase and one database, with strict data isolation between agencies. The product UI is in Turkish (its launch market). The code, comments and documentation are in English.
+#### The business model
+Self-serve SaaS: sign up, a 14-day trial, then a monthly plan. Plans are managed from an admin panel with per-plan limits, feature gates, offer codes and storage quotas.
 
-<img src="docs/assets/stats.svg" alt="~70k lines of TypeScript · 397 automated API tests · 55 migrations · 36 data models · 82 pages · 21 REST API modules" width="100%" />
+</td>
+</tr>
+</table>
 
-## Features
+## ✨ Features
+
+<img src="docs/assets/feature-tour.svg" alt="Feature tour: Website Studio, bookings and payments, customer CRM, reports and conversion funnel" width="100%" />
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
 ### 🧭 Agency dashboard
-- **Tours & departures.** Rich tour editor with day-by-day itinerary builder, media gallery, categories, and dated departures with seat capacity.
-- **Bookings.** Manual and online bookings, a strict status lifecycle, partial payments, status history and an idempotent cancel flow.
+- **Tours & departures.** A rich tour editor with a day-by-day itinerary builder, media gallery, categories, and dated departures with seat capacity.
+- **Bookings.** Manual and online bookings, a strict status lifecycle, partial payments, status history and idempotent requests.
 - **CRM.** Customer profiles, activity timeline, notes, follow-up tasks and booking history.
 - **Campaigns & discount codes.** Percentage or fixed discounts with date windows, usage caps and tour targeting.
-- **Reports & analytics.** Sales, customer and campaign reports, CSV export, and a visitor → booking conversion funnel.
+- **Reports & analytics.** Sales, customer and campaign reports, CSV export, and a UTM-attributed visitor → booking funnel.
 - **Team & permissions.** Invite staff and grant per-module *view* or *manage* rights.
 - **Reviews.** Moderate customer reviews and post public replies.
-- **Plan & billing.** Usage meters, plan limits, feature gates, offer codes and upgrade nudges.
+- **Plan & billing.** Usage meters, plan limits, feature gates, offer codes and upgrade prompts.
 
 </td>
 <td width="50%" valign="top">
 
 ### 🌐 Website Studio & storefront
-- **Branded site for every agency.** Logo, colours, curated font pairs and layout "directions".
-- **Section-based home page builder.** Reorderable sections, navigation editor, and per-page SEO meta.
-- **Online booking.** Departure picker, live capacity check, discount codes, and a booking-reference lookup page.
+- **A branded site for every agency.** Logo, colours, curated font pairs and layout "directions".
+- **Section-based home page builder.** 13 section types (hero, featured tours, gallery, FAQ, WhatsApp CTA…), reorderable, with a navigation editor and per-page SEO.
+- **Online booking.** Departure picker, capacity check, discount codes, and a booking-reference lookup page.
 - **Blog.** Markdown editor with categories, tags and share buttons.
-- **Domain search.** Live `.com / .org / .net` availability via public registry RDAP.
-- **Legal pages.** Privacy, KVKK and cookie consent ready out of the box.
+- **Domain search.** Live `.com / .org / .net` availability via the registries' public RDAP.
+- **Legal pages.** Privacy, KVKK and cookie consent out of the box.
 
 ### 👤 Customer portal
-- Sign up / sign in per agency, "My account", favourite tours, booking tracking and tour reviews.
+Per-agency sign up and sign in, "My account", favourite tours, booking tracking and tour reviews.
 
 ### 🛠 Platform admin
-- Agencies (status, storage quota, custom offers), subscription plans and prices, subscriptions, offer codes, prospect demo sites, the platform blog and a full **audit log**.
+Agencies (status, storage quota, custom offers), plans and prices, subscriptions, offer codes, sales demo sites, the platform blog and a full **audit log**.
 
 </td>
 </tr>
 </table>
 
-## Architecture
+<img src="docs/assets/onboarding.svg" alt="Onboarding: sign up, business details, branding, website address, first tour, live" width="100%" />
+
+## 🔄 How a booking works
+
+<img src="docs/assets/booking-flow.svg" alt="Browse the storefront, send a request, one locked database transaction, the agency is notified, the agency manages the booking" width="100%" />
+
+<details>
+<summary><b>Show the exact request sequence</b> (from <code>bookings.service.ts</code>)</summary>
+<br/>
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor T as Traveller
+    participant W as Storefront (Next.js)
+    participant A as API (Express)
+    participant DB as PostgreSQL
+    participant M as Email (Resend)
+
+    T->>W: Choose departure, travellers, discount code
+    W->>A: POST /api/public/agencies/:slug/tours/:tour/bookings<br/>(idempotency key)
+    A->>A: Rate limit · customer session · validate input
+    A->>DB: Was this idempotency key already used?
+    alt Retry of the same request
+        DB-->>A: Existing booking
+        A-->>W: Original booking (no duplicate)
+    else New request
+        A->>DB: BEGIN
+        A->>DB: SELECT departure … FOR UPDATE
+        A->>A: Check remaining seats · snapshot prices
+        A->>DB: SELECT campaign / code … FOR UPDATE
+        A->>DB: INSERT booking (pending), discount usage, status history
+        A->>DB: COMMIT
+        A->>DB: Dashboard notification for the agency
+        A-)M: Emails to the agency and the traveller (best effort)
+        A->>DB: Record booking_success (server-side analytics)
+        A-->>W: 201 Created · reference TRV-XXXXXXXX
+    end
+```
+
+</details>
+
+Every status change goes through a single transition table, which the dashboard, the API and the tests all share:
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    [*] --> pending: booking request
+    pending --> confirmed
+    pending --> rejected
+    pending --> cancelled
+    confirmed --> completed
+    confirmed --> cancelled
+    cancelled --> confirmed: reinstate (capacity re-checked)
+    rejected --> [*]
+    completed --> [*]
+```
+
+## 🏗 Architecture
 
 ```mermaid
 flowchart LR
@@ -130,46 +185,80 @@ flowchart LR
     API -. errors .-> SN
 ```
 
-The request flow is always **routes → middleware → controllers → services → models**. Business rules live in services, never in route handlers or React components. Types, plan definitions and the permission model live in `packages/shared`, so the API and the UI can never disagree about them.
+- **Layered API:** routes → middleware → controllers → services → models. Business rules live only in services.
+- **Shared contract:** types, plan definitions and the permission model live in `packages/shared`, so the UI and the API cannot drift apart.
+- **One codebase, four products:** the marketing site, the agency dashboard, per-agency storefronts and the platform admin are all served by one Next.js app.
 
-### Booking lifecycle
+### Multi-tenancy
 
-All status changes go through a single transition table, so the dashboard, the API and the tests share one source of truth:
+<img src="docs/assets/tenant-isolation.svg" alt="Three agencies share one database; each request is scoped to its own acenta_id and a cross-tenant request returns 404" width="100%" />
+
+### Data model
+
+<details>
+<summary><b>Show the core entity relationships</b> (36 models in total)</summary>
+<br/>
 
 ```mermaid
-stateDiagram-v2
-    direction LR
-    [*] --> pending: booking request
-    pending --> confirmed
-    pending --> rejected
-    pending --> cancelled
-    confirmed --> completed
-    confirmed --> cancelled
-    cancelled --> confirmed: reinstate (capacity re-checked)
-    rejected --> [*]
-    completed --> [*]
+erDiagram
+    AGENCY ||--o{ USER : "has staff"
+    AGENCY ||--|| SUBSCRIPTION : "subscribes"
+    PACKAGE ||--o{ SUBSCRIPTION : "is plan of"
+    AGENCY ||--o{ TOUR : "offers"
+    TOUR_CATEGORY ||--o{ TOUR : "groups"
+    TOUR ||--o{ TOUR_DEPARTURE : "runs on"
+    TOUR_DEPARTURE ||--o{ BOOKING : "fills"
+    AGENCY ||--o{ CUSTOMER : "serves"
+    CUSTOMER ||--o{ BOOKING : "makes"
+    BOOKING ||--o{ BOOKING_PAYMENT : "is paid by"
+    BOOKING ||--o{ BOOKING_STATUS_HISTORY : "is audited by"
+    AGENCY ||--o{ CAMPAIGN : "runs"
+    CAMPAIGN ||--o{ DISCOUNT_CODE : "issues"
+    DISCOUNT_CODE ||--o{ DISCOUNT_USAGE : "is redeemed in"
+    BOOKING ||--o| DISCOUNT_USAGE : "applies"
+    CUSTOMER ||--o{ TOUR_REVIEW : "writes"
+    TOUR ||--o{ TOUR_REVIEW : "receives"
+    CUSTOMER ||--o{ CUSTOMER_ACTIVITY : "timeline"
+    CUSTOMER ||--o{ CUSTOMER_TASK : "follow-ups"
+    AGENCY ||--|| WEBSITE_SETTINGS : "is themed by"
+    AGENCY ||--o{ WEBSITE_SECTION : "builds home page from"
+    AGENCY ||--o{ BLOG_POST : "publishes"
+
+    BOOKING {
+        uuid id PK
+        uuid acenta_id FK
+        string reference "TRV-XXXXXXXX"
+        enum status
+        int participant_count
+        decimal total_price
+        decimal discount_amount
+        string idempotency_key
+    }
 ```
 
-## Engineering highlights
+</details>
 
-Some of the decisions that make this production-grade rather than a demo:
+## 🔐 Security by design
+
+<img src="docs/assets/security-layers.svg" alt="Seven layers: headers and CORS, rate limits, JWT, live account check, permissions, plan gates, tenant-scoped services" width="100%" />
 
 | Area | What was done |
 | --- | --- |
-| **Tenant isolation** | Every agency-owned row carries `acenta_id`, and every query is scoped by it. A dedicated test suite tries to read and modify another agency's data through every module. |
-| **Live authorization** | JWTs carry identity only. Role, permissions, the agency's suspension state and the user's active flag are re-read on every request, so revoking access takes effect immediately. |
-| **Session revocation** | A per-user `tokenVersion` is signed into the token. Changing or resetting a password signs out every existing session. |
-| **One-time tokens** | Password-reset and email-verification tokens are 256-bit random values, stored only as SHA-256 hashes, single-use, and spent atomically so two parallel requests cannot both succeed. |
-| **Safe uploads** | Images are checked by magic-byte signature, not by the client's MIME type or file name. SVG is rejected. Files get server-generated names, and each agency has a storage quota. |
-| **Concurrency** | Seat capacity and discount-code usage are protected with `SELECT … FOR UPDATE` row locks, so two people cannot book the last seat or use the last redemption at the same time. |
-| **Money** | All amounts are computed in integer minor units (kuruş), so percentage discounts never drift. |
-| **Abuse protection** | Separate rate limits for login, registration, password reset, public booking, reviews, offer codes, analytics and uploads. `helmet` security headers. Strict CORS. |
-| **Data integrity** | 55 forward-only migrations. `sequelize.sync()` is never used. Analytics events are de-duplicated by a unique index, and only the server can record a successful booking. |
-| **Fail-safe config** | In production the API refuses to start with a weak or placeholder `JWT_SECRET`, or with a half-configured storage or email provider. |
-| **Plans & read-only mode** | Features are gated per plan on the server. When a subscription lapses the account becomes read-only instead of losing data. An hourly job keeps subscription states accurate. |
-| **Content safety** | User-written text is sanitised with `sanitize-html`, and reviewer names are shortened ("Ayşe Y.") for privacy. |
+| **Tenant isolation** | Every agency-owned row carries `acenta_id`, and every query is scoped by it. A dedicated test suite attempts cross-tenant reads and writes. |
+| **Live authorization** | JWTs carry identity only. Role, permissions, agency suspension and the user's active flag are re-read on every request, so revoked access takes effect immediately. |
+| **Session revocation** | A per-user `tokenVersion` is signed into each token. Changing or resetting a password signs out every existing session. |
+| **One-time tokens** | Reset and verification tokens are 256-bit random values, stored only as SHA-256 hashes, single-use, and spent atomically. |
+| **Safe uploads** | Images are verified by magic-byte signature, not by MIME type or file name. SVG is rejected, names are server-generated, and each agency has a storage quota. |
+| **Concurrency** | Seat capacity and discount usage are protected by `SELECT … FOR UPDATE` row locks. Booking requests are idempotent. |
+| **Money** | Prices and discounts are computed in integer minor units (kuruş), so percentages never drift. |
+| **Abuse protection** | Separate rate limits for login, sign-up, password reset, booking, reviews, offer codes, analytics and uploads. `helmet` headers and strict CORS. |
+| **Fail-safe config** | In production the API refuses to start with a weak `JWT_SECRET` or a half-configured storage or email provider. Demo seeders refuse to run. |
+| **Data integrity** | 55 forward-only migrations, never `sync()`. Analytics events are de-duplicated by a unique index. Only the server can record a successful booking. |
+| **Privacy** | User text is sanitised with `sanitize-html`. Reviewer names are shortened ("Ayşe Y."). Platform admins can be created only from a trusted shell. |
 
-## Tech stack
+See [SECURITY.md](SECURITY.md) for the security policy.
+
+## 🧰 Tech stack
 
 | Layer | Technologies |
 | --- | --- |
@@ -178,115 +267,145 @@ Some of the decisions that make this production-grade rather than a demo:
 | **Database** | PostgreSQL, with Sequelize CLI migrations and seeders |
 | **Storage** | Local disk or Cloudflare R2 (S3-compatible API), with a repeatable migration script between them |
 | **Email & monitoring** | Resend (transactional email), Sentry (error reporting) |
-| **Quality** | Vitest + Supertest (397 API tests), ESLint, strict TypeScript, GitHub Actions CI |
+| **Quality** | Vitest + Supertest, ESLint, strict TypeScript, GitHub Actions CI |
 | **Monorepo** | npm workspaces: `apps/web`, `apps/api`, `packages/shared` |
 
-## Getting started
+<details>
+<summary><b>API modules</b> (223 endpoints across 21 route modules)</summary>
+<br/>
 
-### Prerequisites
+| Module | Endpoints | Purpose |
+| --- | ---: | --- |
+| `/api/admin` | 49 | Platform admin: agencies, plans, subscriptions, offers, demo sites, blog, audit log |
+| `/api/public` | 36 | Storefront API: agency site, tours, departures, bookings, customer accounts, reviews |
+| `/api/website` | 23 | Website Studio: settings, sections, navigation, page meta, media |
+| `/api/blog` | 18 | Agency blog posts, categories and tags |
+| `/api/tours` | 14 | Tours, departures and itineraries |
+| `/api/auth` | 10 | Registration, login, password reset, email verification, profile |
+| `/api/customers` | 10 | CRM: customers, notes and activities |
+| `/api/reports` | 10 | Sales, customer, campaign and funnel reports, CSV export |
+| `/api/campaigns` | 9 | Campaigns and discount codes |
+| `/api/onboarding` | 7 | Guided set-up wizard |
+| `/api/bookings` | 6 | Booking list, detail, status transitions and payments |
+| `/api/customer-tasks` | 6 | Follow-up tasks |
+| `/api/team` | 5 | Staff users and permissions |
+| `/api/billing` | 4 | Plan, usage and offer codes |
+| `/api/tour-categories` | 4 | Tour categories |
+| `/api/agencies` | 3 | Agency profile |
+| `/api/notifications` | 3 | In-app notifications |
+| `/api/reviews` | 2 | Review moderation and replies |
+| `/api/uploads` | 2 | Image uploads |
+| `/api/domains` | 1 | Domain availability search |
+| `/api/health` | 1 | Health check |
 
-- Node.js **20+** and npm **10+**
-- PostgreSQL **14+** (local install or Docker)
+All responses share one shape: `{ "success": true, "data": … }` or `{ "success": false, "message": "…" }`.
 
-### 1. Install
+</details>
+
+## 🚀 Quick start
+
+**Prerequisites:** Node.js 20+, npm 10+ and PostgreSQL 14+ (local or Docker).
 
 ```bash
+# 1. Install
 git clone https://github.com/efegullkan/turventa.git
 cd turventa
 npm install
-```
 
-### 2. Start PostgreSQL
-
-```bash
+# 2. Start PostgreSQL
 docker run --name turventa-postgres \
   -e POSTGRES_USER=turventa -e POSTGRES_PASSWORD=turventa -e POSTGRES_DB=turventa_dev \
   -p 5432:5432 -d postgres:16
-```
 
-### 3. Configure the environment
-
-```bash
+# 3. Configure (the defaults work locally)
 cp .env.example .env
-```
 
-The defaults work for local development. For anything beyond your own machine, set a long random `JWT_SECRET` (for example `openssl rand -hex 32`). One `.env` file at the repository root is read by both apps.
-
-### 4. Create the schema and demo data
-
-```bash
+# 4. Schema and demo data
 npm run migrate
 npm run seed
-```
 
-The seed creates a demo agency with tours, customers and bookings. You can sign in at `/login` with:
-
-| Email | Password |
-| --- | --- |
-| `demo@turventa.com` | `demo1234` |
-
-> These credentials exist only in your local database. The seeders refuse to run when `NODE_ENV=production`.
-
-To create a platform admin account (there is deliberately no HTTP endpoint for this):
-
-```bash
-npm run create-admin --workspace=apps/api -- --email=you@example.com --password='<strong-password>' --name="Your Name"
-```
-
-### 5. Run
-
-```bash
+# 5. Run web + API
 npm run dev
 ```
 
-| App | URL |
+| What | Where |
 | --- | --- |
-| Web (marketing, dashboard, storefronts) | http://localhost:3000 |
-| Dashboard with sample data, nothing saved | http://localhost:3000/dashboard-demo |
-| API | http://localhost:4000/api (health check: `/api/health`) |
+| Marketing site, dashboard and storefronts | http://localhost:3000 |
+| Dashboard with sample data (nothing is saved) | http://localhost:3000/dashboard-demo |
+| API (health check at `/api/health`) | http://localhost:4000/api |
+| Local demo login | `demo@turventa.com` / `demo1234` |
 
-## Testing
+> The demo login exists only in your local database. The seeders refuse to run with `NODE_ENV=production`.
+> To create a platform admin (deliberately not possible over HTTP):
+> `npm run create-admin --workspace=apps/api -- --email=you@example.com --password='<strong-password>' --name="Your Name"`
 
-The API has **397 integration tests across 36 suites**. They run against a real PostgreSQL database through Supertest and cover tenant isolation, auth and account security, bookings and capacity, discounts, plans and feature gates, uploads, rate limits, the website studio, the blog, reports and scheduled jobs.
+## 🧪 Testing
+
+**397 integration tests in 36 suites** run against a real PostgreSQL database through Supertest.
 
 ```bash
-npm run migrate   # the tests need an up-to-date schema
-npm test
-npm run typecheck
+npm run migrate && npm test   # API test suite
+npm run typecheck             # web + api
 npm run lint
 ```
 
-GitHub Actions runs the type checks, linting and the full test suite against PostgreSQL 16 on every push and pull request (see [`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
+<details>
+<summary><b>Test suites</b></summary>
+<br/>
 
-## Configuration
+| Suite | Tests | Suite | Tests | Suite | Tests |
+| --- | ---: | --- | ---: | --- | ---: |
+| booking-management | 26 | discounts | 24 | departures | 22 |
+| account-security | 21 | plan-features | 20 | public-bookings | 20 |
+| customer-portal | 19 | reports | 19 | crm | 17 |
+| admin | 16 | blog | 13 | analytics | 12 |
+| team | 12 | website-studio | 12 | onboarding | 11 |
+| storage-quota | 10 | billing | 9 | image-signature | 9 |
+| offers | 9 | tour-reviews | 9 | domain-search | 8 |
+| file-storage | 8 | slugify | 8 | tour-categories | 8 |
+| notifications | 7 | read-only | 7 | demo-sites | 6 |
+| tenant-isolation | 6 | uploads | 6 | public-blog | 5 |
+| admin-blog | 4 | legacy-tour-redirect | 4 | registration-plan | 4 |
+| scheduled-jobs | 4 | public-packages | 1 | rate-limit | 1 |
 
-All settings are environment variables. [`.env.example`](.env.example) lists them all with comments. The most important ones:
+</details>
+
+GitHub Actions runs type checks, linting and the full suite against PostgreSQL 16 on every push ([`ci.yml`](.github/workflows/ci.yml)).
+
+## ⚙️ Configuration
+
+Every setting is an environment variable. [`.env.example`](.env.example) lists them all with comments.
 
 | Variable | Purpose |
 | --- | --- |
 | `DATABASE_URL` | PostgreSQL connection string |
-| `JWT_SECRET` | Token signing secret. Must be 32+ random characters in production. |
-| `CORS_ORIGIN`, `WEB_URL` | The web app's public origin, used for CORS and for links in emails |
-| `TRUST_PROXY` | Number of reverse proxies in front of the API, so rate limits see real client IPs |
+| `JWT_SECRET` | Token signing secret, 32+ random characters in production |
+| `CORS_ORIGIN`, `WEB_URL` | The web app's public origin, for CORS and email links |
+| `TRUST_PROXY` | Number of proxies in front of the API, so rate limits see real IPs |
 | `MAIL_PROVIDER`, `RESEND_API_KEY`, `MAIL_FROM` | `console` (development) or `resend` (real email) |
 | `STORAGE_DRIVER`, `R2_*` | `local` disk or a Cloudflare `r2` bucket |
 | `SENTRY_DSN` | Optional error reporting |
 | `NEXT_PUBLIC_API_URL` | API base URL used by the web app |
-| `NEXT_PUBLIC_LEGAL_*` | Company details shown on the legal pages |
 
-> 🔒 **Never commit `.env`.** It is git-ignored, and only `.env.example` (with placeholder values) belongs in the repository. See [SECURITY.md](SECURITY.md).
+> 🔒 `.env` is git-ignored. Only `.env.example`, with placeholder values, belongs in the repository.
 
-## Deployment checklist
+<details>
+<summary><b>Deployment checklist</b></summary>
+<br/>
 
 - [ ] `NODE_ENV=production` and a strong, unique `JWT_SECRET`
 - [ ] `WEB_URL` and `CORS_ORIGIN` set to the real domain
-- [ ] `TRUST_PROXY=1` when running behind a load balancer or reverse proxy
+- [ ] `TRUST_PROXY=1` behind a load balancer or reverse proxy
 - [ ] Email configured (`MAIL_PROVIDER=resend`, `RESEND_API_KEY`, `MAIL_FROM`)
-- [ ] File storage on R2 for multi-instance deployments (`npm run storage:migrate -- --apply` moves existing files)
-- [ ] `npm run migrate` as part of every deploy
-- [ ] Optional: `SENTRY_DSN` for error monitoring
+- [ ] Cloudflare R2 storage for multi-instance deployments (`npm run storage:migrate -- --apply` moves existing files)
+- [ ] `npm run migrate` on every deploy
+- [ ] Optional: `SENTRY_DSN`
 
-## Project structure
+</details>
+
+<details>
+<summary><b>Project structure</b></summary>
+<br/>
 
 ```
 turventa/
@@ -294,30 +413,41 @@ turventa/
 │   ├── api/                      Express REST API
 │   │   └── src/
 │   │       ├── config/           env validation, database, monitoring
-│   │       ├── database/         migrations (55) and demo seeders
+│   │       ├── database/         55 migrations, demo seeders
 │   │       ├── middleware/       auth, permissions, plan features, rate limits, uploads
-│   │       ├── routes/           21 route modules mounted under /api
+│   │       ├── routes/           21 route modules under /api
 │   │       ├── controllers/      HTTP layer: parse, validate, respond
-│   │       ├── services/         business rules: bookings, billing, CRM, website...
+│   │       ├── services/         business rules: bookings, billing, CRM, website…
 │   │       ├── models/           36 Sequelize models
-│   │       ├── utils/            money, slugs, serializers, image signatures...
+│   │       ├── utils/            money, slugs, serializers, image signatures…
 │   │       └── __tests__/        397 integration tests
 │   └── web/                      Next.js 15 app
-│       ├── app/                  marketing, /dashboard, /admin, /agency/[slug] storefronts
-│       ├── components/           UI kit, dashboard, marketing, blog, billing...
+│       ├── app/                  marketing, /dashboard, /admin, /agency/[slug]
+│       ├── components/           UI kit, dashboard, marketing, blog, billing…
 │       └── lib/                  API clients, auth contexts, theming, demo data
-├── packages/
-│   └── shared/                   types, plans, permissions shared by web and api
+├── packages/shared/              types, plans, permissions (web + api)
 ├── docs/assets/                  README visuals
 └── .github/workflows/ci.yml      CI pipeline
 ```
 
-## About the author
+</details>
 
-Built by **[@efegullkan](https://github.com/efegullkan)**, a full-stack TypeScript developer covering product design, frontend, backend, database and deployment.
+## 🗺️ Roadmap
 
-💼 **Open to freelance and contract work.** If you need a SaaS product, a booking platform, an admin dashboard or a production-ready web app, get in touch through my [GitHub profile](https://github.com/efegullkan).
+- [x] Multi-tenant core, auth, roles and permissions
+- [x] Tours, departures, bookings, payments and CRM
+- [x] Website Studio, storefronts, blog and customer portal
+- [x] Plans, feature gates, offers and the platform admin
+- [ ] Online card payments (payments are recorded manually today)
+- [ ] E-invoicing
+- [ ] Sales-channel management for partner agencies and other channels (screen already stubbed)
 
-## License
+## 👋 About the author
 
-© 2026 [@efegullkan](https://github.com/efegullkan). All rights reserved. The source is published for portfolio and evaluation purposes. See [LICENSE](LICENSE).
+Designed and built end to end by **[@efegullkan](https://github.com/efegullkan)**: product, UI/UX, frontend, backend, database and deployment.
+
+> 💼 **Open to freelance and contract work.** Need a SaaS product, a booking platform, an admin dashboard or a production-ready web app? Get in touch through my [GitHub profile](https://github.com/efegullkan).
+
+<div align="center">
+<sub>© 2026 <a href="https://github.com/efegullkan">@efegullkan</a>. All rights reserved. Published for portfolio and evaluation purposes. See <a href="LICENSE">LICENSE</a>.</sub>
+</div>
